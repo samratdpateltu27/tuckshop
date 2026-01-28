@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tuck Shop - Dartmouth Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* The iPhone Frame */
+        .iphone-frame {
+            width: 390px;
+            height: 844px;
+            background-color: #000;
+            border-radius: 50px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            padding: 12px;
+            position: relative;
+            box-sizing: border-box;
+            border: 8px solid #2e2e2e;
+        }
+
+        /* The Notch */
+        .notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 30px;
+            background-color: #2e2e2e;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            z-index: 50;
+        }
+
+        /* The Screen */
+        .screen {
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            border-radius: 40px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            color: #1a1a1a;
+            position: relative;
+        }
+
+        .screen::-webkit-scrollbar { display: none; }
+
+        /* DARTMOUTH GREEN THEME */
+        .d-green-bg { background-color: #00693E; }
+        .d-green-text { color: #00693E; }
+        .d-green-border { border: 1px solid #00693E; }
+        
+        .d-green-btn {
+            background-color: #00693E;
+            color: white;
+            transition: all 0.2s;
+        }
+        .d-green-btn:hover { background-color: #004d2e; }
+
+        .hidden { display: none; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="iphone-frame">
+        <div class="notch"></div>
+        
+        <div class="screen">
+            
+            <div class="flex justify-between px-6 pt-3 text-xs text-black mb-0 relative z-20">
+                <span>9:41</span>
+                <div class="flex gap-1">
+                    <span>Signal</span>
+                    <span>WiFi</span>
+                    <span>Bat</span>
+                </div>
+            </div>
+
+            <div class="relative w-full h-64 d-green-bg flex flex-col justify-end p-6 shadow-md">
+                
+                <div class="absolute top-4 left-6">
+                    <div class="border border-white/50 px-2 py-1 rounded">
+                        <span class="serif text-white font-bold tracking-widest text-xs">TUCK SHOP</span>
+                    </div>
+                </div>
+
+                <div class="mb-2">
+                    <span class="bg-white/20 text-white text-[10px] font-bold px-2 py-1 uppercase tracking-wider mb-3 inline-block rounded">Student Club Initiative</span>
+                    <h1 class="serif text-3xl leading-tight font-bold text-white">
+                        The Best Sandwich You Can’t Buy. <span class="italic text-white/70">Yet.</span>
+                    </h1>
+                </div>
+            </div>
+
+            <div class="px-6 py-6 space-y-8 pb-24">
+                
+                <div class="space-y-2 border-l-4 border-[#00693E] pl-4">
+                    <p class="text-xl serif italic text-gray-800">
+                        "Premium. Late Night. <br>1-for-1 Impact."
+                    </p>
+                    <p class="text-sm text-gray-500 leading-relaxed">
+                        Forget the grease. We are bringing chef-quality, hot-pressed sandwiches to the Tuck and greater Dartmouth after dark.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3">
+                    <div class="flex items-start gap-3 bg-gray-50 p-3 rounded-lg">
+                        <div class="text-xl">🥖</div>
+                        <div>
+                            <h3 class="serif font-bold text-gray-900">The Food</h3>
+                            <p class="text-xs text-gray-600">Sourced ingredients, artisan bread, freshly made.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 bg-gray-50 p-3 rounded-lg">
+                        <div class="text-xl">🤝</div>
+                        <div>
+                            <h3 class="serif font-bold text-gray-900">The Mission</h3>
+                            <p class="text-xs text-gray-600">Every sandwich funds a meal for the <span class="d-green-text font-bold underline">Upper Valley Haven</span>.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3 bg-gray-50 p-3 rounded-lg">
+                        <div class="text-xl">🤫</div>
+                        <div>
+                            <h3 class="serif font-bold text-gray-900">The Vibe</h3>
+                            <p class="text-xs text-gray-600">No apps. No delivery fees. Just a speakeasy window on your night walk.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="waitlist-block" class="border border-gray-200 p-5 rounded-xl bg-white shadow-sm text-center space-y-4">
+                    <p class="text-xs font-bold uppercase tracking-widest d-green-text">Pilot Launch</p>
+                    <h2 class="serif text-2xl text-gray-900">50 Sandwiches Only.</h2>
+                    <p class="text-xs text-gray-500">Dropping soon at a secret location on campus.</p>
+                    
+                    <form onsubmit="event.preventDefault(); submitWaitlist();" class="space-y-3">
+                        <input type="email" placeholder="dartmouth.edu email" required class="w-full bg-gray-50 border border-gray-300 rounded-md px-3 py-3 text-sm text-gray-900 focus:outline-none focus:border-[#00693E] focus:ring-1 focus:ring-[#00693E]">
+                        <button type="submit" class="w-full d-green-btn py-3 rounded-md font-bold text-sm shadow-md tracking-widest uppercase">
+                            Join The Waitlist
+                        </button>
+                    </form>
+                    <p class="text-[10px] text-gray-400">We will text you the coordinates 1 hour before drop.</p>
+                </div>
+
+                <div id="waitlist-success" class="hidden border border-[#00693E] bg-[#f0fdf4] p-5 rounded-xl text-center fade-in">
+                    <div class="text-[#00693E] text-2xl mb-2">✓</div>
+                    <h3 class="serif text-lg font-bold text-gray-900">You're on the list.</h3>
+                    <p class="text-xs text-gray-600 mt-1">Watch your texts next Thursday.</p>
+                </div>
+
+                <div id="survey-block" class="space-y-4 pt-4 border-t border-gray-200">
+                    <p class="text-xs text-gray-500">One quick question while you wait:</p>
+                    <p class="serif text-sm text-gray-900 font-bold">What's your ideal late-night price?</p>
+                    
+                    <form onsubmit="event.preventDefault(); submitVote();">
+                        <div class="space-y-2 mb-4">
+                            <label class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:border-[#00693E] cursor-pointer transition bg-white shadow-sm">
+                                <input type="radio" name="price" class="form-radio text-[#00693E] focus:ring-[#00693E]">
+                                <span class="text-xs text-gray-700 font-bold">$12-15 (Standard)</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:border-[#00693E] cursor-pointer transition bg-white shadow-sm">
+                                <input type="radio" name="price" class="form-radio text-[#00693E] focus:ring-[#00693E]">
+                                <span class="text-xs text-gray-700 font-bold">$16-20 (Premium)</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 rounded-lg border border-gray-200 hover:border-[#00693E] cursor-pointer transition bg-white shadow-sm">
+                                <input type="radio" name="price" class="form-radio text-[#00693E] focus:ring-[#00693E]">
+                                <span class="text-xs text-gray-700 font-bold">$20+ (Take my money)</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="w-full border border-[#00693E] text-[#00693E] py-2 rounded-md font-bold text-xs hover:bg-[#00693E] hover:text-white transition uppercase tracking-widest">
+                            Submit Vote
+                        </button>
+                    </form>
+                </div>
+
+                <div id="vote-success" class="hidden pt-4 border-t border-gray-200 fade-in text-center">
+                    <p class="serif text-lg font-bold text-[#00693E]">Vote Recorded.</p>
+                    <p class="text-xs text-gray-500">Thanks for helping us set the menu.</p>
+                </div>
+
+                <div class="text-center pt-8 pb-4 opacity-50">
+                    <div class="flex justify-center items-center gap-4 mt-4 grayscale">
+                         <div class="px-2 py-1 border border-gray-400 rounded text-[9px] text-gray-500 font-bold">WILLING HANDS</div>
+                         <div class="px-2 py-1 border border-gray-400 rounded text-[9px] text-gray-500 font-bold">UV HAVEN</div>
+                    </div>
+                    <p class="text-[9px] text-gray-400 mt-4">© 2026 Tuck Shop Initiative</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function submitWaitlist() {
+            document.getElementById('waitlist-block').classList.add('hidden');
+            document.getElementById('waitlist-success').classList.remove('hidden');
+        }
+
+        function submitVote() {
+            document.getElementById('survey-block').classList.add('hidden');
+            document.getElementById('vote-success').classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
